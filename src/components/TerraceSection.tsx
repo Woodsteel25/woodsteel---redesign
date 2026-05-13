@@ -2,24 +2,11 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
 
 const roofTypes = [
-  {
-    name: "Polykarbonátové",
-    desc: "Odľahčené, priehľadné riešenie so 100% UV ochranou.",
-    icon: "☀️",
-  },
-  {
-    name: "Sklenené",
-    desc: "Prémiové bezpečnostné sklo pre maximálny vizuálny komfort.",
-    icon: "💎",
-  },
-  {
-    name: "Plné",
-    desc: "Kompletná ochrana pred dažďom a slnkom, tepelná izolácia.",
-    icon: "🏠",
-  },
+  { name: "Polykarbonátové", desc: "Odľahčené, priehľadné riešenie so 100% UV ochranou.", icon: "☀️" },
+  { name: "Sklenené", desc: "Prémiové bezpečnostné sklo pre maximálny vizuálny komfort.", icon: "💎" },
+  { name: "Plné", desc: "Kompletná ochrana pred dažďom a slnkom, tepelná izolácia.", icon: "🏠" },
 ];
 
 export default function TerraceSection() {
@@ -30,12 +17,31 @@ export default function TerraceSection() {
     <section id="strechy" className="py-32 lg:py-48 bg-deep-black relative overflow-hidden" ref={ref}>
       {/* Background texture */}
       <div className="absolute inset-0 bg-grid opacity-20" />
-      <div className="absolute top-0 right-0 w-1/2 h-full opacity-30">
+
+      {/* Right half gradient image placeholder */}
+      <div className="absolute top-0 right-0 w-1/2 h-full opacity-40">
         <div
-          className="w-full h-full bg-cover bg-center"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=900&q=80')" }}
+          className="w-full h-full"
+          style={{
+            background: `
+              radial-gradient(ellipse at 40% 40%, rgba(60,90,50,0.5) 0%, transparent 55%),
+              radial-gradient(ellipse at 70% 70%, rgba(30,50,25,0.4) 0%, transparent 45%),
+              linear-gradient(160deg, #0e1a0c 0%, #1a2818 40%, #0f2010 70%, #0a1208 100%)
+            `,
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-deep-black via-deep-black/60 to-deep-black/10" />
+        {/* Architectural lines overlay */}
+        <div
+          className="absolute inset-0 opacity-15"
+          style={{
+            backgroundImage: `
+              linear-gradient(rgba(184,148,90,0.3) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(184,148,90,0.3) 1px, transparent 1px)
+            `,
+            backgroundSize: "80px 80px",
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-deep-black via-deep-black/40 to-transparent" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -49,9 +55,7 @@ export default function TerraceSection() {
               className="flex items-center gap-4 mb-8"
             >
               <div className="w-12 h-px bg-wood" />
-              <span className="text-wood text-xs tracking-label uppercase font-medium">
-                Strešné systémy
-              </span>
+              <span className="text-wood text-xs tracking-label uppercase font-medium">Strešné systémy</span>
             </motion.div>
 
             <div className="overflow-hidden">
@@ -61,7 +65,7 @@ export default function TerraceSection() {
                 animate={inView ? { y: 0, opacity: 1 } : {}}
                 transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               >
-                Terasy &
+                Terasy &amp;
                 <br />
                 <span className="text-wood-light">Strešné</span> systémy
               </motion.h2>
@@ -92,12 +96,10 @@ export default function TerraceSection() {
                     <span className="text-lg">{type.icon}</span>
                   </div>
                   <div>
-                    <h4 className="text-white font-medium text-sm tracking-wider uppercase mb-1">
-                      {type.name}
-                    </h4>
+                    <h4 className="text-white font-medium text-sm tracking-wider uppercase mb-1">{type.name}</h4>
                     <p className="text-white/40 text-sm font-light">{type.desc}</p>
                   </div>
-                  <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-shrink-0">
+                  <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex-shrink-0 pt-3">
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                       <path d="M3 8h10M9 4l4 4-4 4" stroke="#b8945a" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round"/>
                     </svg>
@@ -120,7 +122,7 @@ export default function TerraceSection() {
             </motion.button>
           </div>
 
-          {/* Right: image showcase */}
+          {/* Right: gradient image showcase */}
           <motion.div
             className="relative hidden lg:block"
             initial={{ opacity: 0, scale: 0.95 }}
@@ -128,11 +130,33 @@ export default function TerraceSection() {
             transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative aspect-square overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=85"
-                alt="Terrace roofing system"
-                fill
-                className="object-cover"
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `
+                    radial-gradient(ellipse at 35% 30%, rgba(80,110,60,0.2) 0%, transparent 50%),
+                    radial-gradient(ellipse at 65% 65%, rgba(50,80,40,0.15) 0%, transparent 45%),
+                    linear-gradient(145deg, #1a2818 0%, #0f1e0e 40%, #1e3018 65%, #0a1208 100%)
+                  `,
+                }}
+              />
+              {/* Interior lines to simulate architecture */}
+              <div
+                className="absolute inset-0 opacity-20"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(rgba(184,148,90,0.4) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(184,148,90,0.4) 1px, transparent 1px)
+                  `,
+                  backgroundSize: "60px 60px",
+                }}
+              />
+              {/* Central light source */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: "radial-gradient(ellipse at 50% 40%, rgba(184,148,90,0.08) 0%, transparent 60%)",
+                }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-deep-black/40 to-transparent" />
             </div>

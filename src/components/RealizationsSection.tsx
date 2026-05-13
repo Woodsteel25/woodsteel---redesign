@@ -2,66 +2,33 @@
 
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useRef, useState } from "react";
-import Image from "next/image";
 
 const categories = ["Všetky", "Pergoly", "Terasy", "Sklenené systémy", "Záhrady"];
 
+const GRADIENTS = {
+  pergola_warm: `radial-gradient(ellipse at 40% 35%, rgba(180,130,60,0.22) 0%, transparent 55%), linear-gradient(155deg, #3d2e18 0%, #2a1e0c 40%, #4a3820 65%, #1a1208 100%)`,
+  pergola_rich: `radial-gradient(ellipse at 35% 30%, rgba(160,110,50,0.2) 0%, transparent 50%), linear-gradient(155deg, #2a1808 0%, #3d2510 45%, #1e1408 70%, #4a2d10 100%)`,
+  glass_cool: `radial-gradient(ellipse at 45% 35%, rgba(100,140,180,0.18) 0%, transparent 55%), linear-gradient(145deg, #0e1828 0%, #101c32 45%, #0a1420 70%, #06101a 100%)`,
+  terrace_green: `radial-gradient(ellipse at 40% 40%, rgba(60,100,50,0.2) 0%, transparent 55%), linear-gradient(160deg, #0e1a0c 0%, #1a2818 45%, #0f2010 70%, #0a1208 100%)`,
+  garden_warm: `radial-gradient(ellipse at 50% 40%, rgba(140,120,70,0.18) 0%, transparent 55%), linear-gradient(155deg, #1e1c10 0%, #2a2818 45%, #161408 70%, #0e0c06 100%)`,
+  glass_warm: `radial-gradient(ellipse at 35% 35%, rgba(140,120,80,0.15) 0%, transparent 50%), linear-gradient(145deg, #1e1a10 0%, #2a2418 45%, #181408 70%, #0e0c06 100%)`,
+};
+
 const realizations = [
-  {
-    id: 1,
-    title: "Modernistická terasa, Bratislava",
-    category: "Terasy",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=85",
-    size: "large",
-  },
-  {
-    id: 2,
-    title: "Bioklimatická pergola, Trnava",
-    category: "Pergoly",
-    year: "2024",
-    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=85",
-    size: "small",
-  },
-  {
-    id: 3,
-    title: "Sklenená záhradná stena, Nitra",
-    category: "Sklenené systémy",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=85",
-    size: "small",
-  },
-  {
-    id: 4,
-    title: "Drevená pergola pri bazéne, Košice",
-    category: "Pergoly",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85",
-    size: "small",
-  },
-  {
-    id: 5,
-    title: "Luxusná záhradná terasa, Piešťany",
-    category: "Záhrady",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1585264550248-1778be3b6368?w=800&q=85",
-    size: "large",
-  },
-  {
-    id: 6,
-    title: "Zimná záhrada, Žilina",
-    category: "Sklenené systémy",
-    year: "2023",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=85",
-    size: "small",
-  },
+  { id: 1, title: "Modernistická terasa, Bratislava",  category: "Terasy",            year: "2024", gradient: GRADIENTS.terrace_green, size: "large" },
+  { id: 2, title: "Bioklimatická pergola, Trnava",     category: "Pergoly",           year: "2024", gradient: GRADIENTS.pergola_warm,  size: "small" },
+  { id: 3, title: "Sklenená záhradná stena, Nitra",    category: "Sklenené systémy",  year: "2023", gradient: GRADIENTS.glass_cool,    size: "small" },
+  { id: 4, title: "Drevená pergola pri bazéne, Košice", category: "Pergoly",          year: "2023", gradient: GRADIENTS.pergola_rich,  size: "small" },
+  { id: 5, title: "Luxusná záhradná terasa, Piešťany", category: "Záhrady",           year: "2023", gradient: GRADIENTS.garden_warm,   size: "large" },
+  { id: 6, title: "Zimná záhrada, Žilina",             category: "Sklenené systémy",  year: "2023", gradient: GRADIENTS.glass_warm,    size: "small" },
 ];
 
 export default function RealizationsSection() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [activeCategory, setActiveCategory] = useState("Všetky");
-  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [lightboxGradient, setLightboxGradient] = useState<string | null>(null);
+  const [lightboxTitle, setLightboxTitle] = useState("");
 
   const filtered =
     activeCategory === "Všetky"
@@ -70,7 +37,6 @@ export default function RealizationsSection() {
 
   return (
     <section id="realizacie" className="py-32 lg:py-48 bg-charcoal relative overflow-hidden" ref={ref}>
-      {/* Subtle background pattern */}
       <div className="absolute inset-0 bg-grid opacity-10" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
@@ -84,9 +50,7 @@ export default function RealizationsSection() {
               transition={{ duration: 0.7 }}
             >
               <div className="w-12 h-px bg-wood" />
-              <span className="text-wood text-xs tracking-label uppercase font-medium">
-                Portfólio
-              </span>
+              <span className="text-wood text-xs tracking-label uppercase font-medium">Portfólio</span>
             </motion.div>
             <div className="overflow-hidden">
               <motion.h2
@@ -100,7 +64,7 @@ export default function RealizationsSection() {
             </div>
           </div>
 
-          {/* Category filter */}
+          {/* Filter */}
           <motion.div
             className="flex flex-wrap gap-2"
             initial={{ opacity: 0 }}
@@ -123,7 +87,7 @@ export default function RealizationsSection() {
           </motion.div>
         </div>
 
-        {/* Gallery Grid */}
+        {/* Gallery grid */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory}
@@ -136,22 +100,29 @@ export default function RealizationsSection() {
             {filtered.map((item, i) => (
               <motion.div
                 key={item.id}
-                className={`group relative overflow-hidden cursor-pointer ${
-                  item.size === "large" ? "sm:col-span-2" : ""
-                }`}
+                className={`group relative overflow-hidden cursor-pointer ${item.size === "large" ? "sm:col-span-2" : ""}`}
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
-                onClick={() => setLightboxImg(item.image)}
+                onClick={() => { setLightboxGradient(item.gradient); setLightboxTitle(item.title); }}
               >
                 <div className={`relative overflow-hidden ${item.size === "large" ? "aspect-[16/9]" : "aspect-square"}`}>
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover transition-transform duration-700 group-hover:scale-108"
+                  {/* Gradient placeholder */}
+                  <div
+                    className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                    style={{ background: item.gradient }}
                   />
-                  {/* Overlay */}
+                  {/* Grid texture */}
+                  <div
+                    className="absolute inset-0 opacity-[0.07]"
+                    style={{
+                      backgroundImage: `
+                        linear-gradient(rgba(184,148,90,0.5) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(184,148,90,0.5) 1px, transparent 1px)
+                      `,
+                      backgroundSize: "50px 50px",
+                    }}
+                  />
                   <div className="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-colors duration-400" />
 
                   {/* Content */}
@@ -164,18 +135,8 @@ export default function RealizationsSection() {
                     <h3 className="font-display text-xl font-light text-white opacity-0 group-hover:opacity-100 transition-opacity duration-400 delay-75">
                       {item.title}
                     </h3>
-                    <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-400 delay-100">
-                      <span className="text-xs text-white/60 flex items-center gap-2">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                          <circle cx="11" cy="11" r="8" stroke="currentColor" strokeWidth="1.5"/>
-                          <path d="m21 21-4.35-4.35" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                        </svg>
-                        Zobraziť detail
-                      </span>
-                    </div>
                   </div>
 
-                  {/* Corner number */}
                   <div className="absolute top-4 right-4 text-white/20 font-mono text-xs">
                     {String(item.id).padStart(2, "0")}
                   </div>
@@ -185,7 +146,7 @@ export default function RealizationsSection() {
           </motion.div>
         </AnimatePresence>
 
-        {/* View all CTA */}
+        {/* View all */}
         <motion.div
           className="mt-12 flex items-center justify-between"
           initial={{ opacity: 0 }}
@@ -205,27 +166,38 @@ export default function RealizationsSection() {
 
       {/* Lightbox */}
       <AnimatePresence>
-        {lightboxImg && (
+        {lightboxGradient && (
           <motion.div
-            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-6"
+            className="fixed inset-0 z-50 bg-black/95 flex flex-col items-center justify-center p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setLightboxImg(null)}
+            onClick={() => setLightboxGradient(null)}
           >
             <motion.div
-              className="relative max-w-5xl w-full max-h-[85vh] aspect-video"
+              className="relative max-w-5xl w-full aspect-video overflow-hidden"
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <Image src={lightboxImg} alt="Realizácia" fill className="object-contain" />
+              <div className="absolute inset-0" style={{ background: lightboxGradient }} />
+              <div
+                className="absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage: `linear-gradient(rgba(184,148,90,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(184,148,90,0.5) 1px, transparent 1px)`,
+                  backgroundSize: "60px 60px",
+                }}
+              />
+              <div className="absolute bottom-8 left-8">
+                <p className="text-wood text-xs tracking-label uppercase font-medium mb-2">Realizácia</p>
+                <h3 className="font-display text-2xl font-light text-white">{lightboxTitle}</h3>
+              </div>
             </motion.div>
             <button
-              className="absolute top-6 right-6 text-white/60 hover:text-white transition-colors text-3xl"
-              onClick={() => setLightboxImg(null)}
+              className="absolute top-6 right-6 w-10 h-10 border border-white/20 flex items-center justify-center text-white/60 hover:text-white hover:border-white transition-colors text-xl"
+              onClick={() => setLightboxGradient(null)}
             >
               ×
             </button>

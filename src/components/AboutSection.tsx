@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
 
 const stats = [
   { value: "2008", label: "Rok založenia" },
@@ -28,9 +27,7 @@ export default function AboutSection() {
             >
               <div className="flex items-center gap-4 mb-8">
                 <div className="w-12 h-px bg-wood" />
-                <span className="text-wood text-xs tracking-label uppercase font-medium">
-                  O nás
-                </span>
+                <span className="text-wood text-xs tracking-label uppercase font-medium">O nás</span>
               </div>
             </motion.div>
 
@@ -85,7 +82,7 @@ export default function AboutSection() {
             </motion.button>
           </div>
 
-          {/* Right: Image */}
+          {/* Right: Gradient image placeholder */}
           <motion.div
             className="relative"
             initial={{ opacity: 0, x: 40 }}
@@ -93,24 +90,45 @@ export default function AboutSection() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
             <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900&q=85"
-                alt="Premium outdoor living space"
-                fill
-                className="object-cover"
+              {/* Premium gradient simulating architectural photography */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: `
+                    radial-gradient(ellipse at 30% 25%, rgba(184,148,90,0.12) 0%, transparent 50%),
+                    radial-gradient(ellipse at 70% 70%, rgba(120,90,40,0.10) 0%, transparent 45%),
+                    linear-gradient(160deg, #2a2418 0%, #1e1c14 30%, #3a2e20 55%, #181410 80%, #0e0c08 100%)
+                  `,
+                }}
               />
+              {/* Architectural line overlay */}
+              <div
+                className="absolute inset-0 opacity-10"
+                style={{
+                  backgroundImage: `
+                    linear-gradient(0deg, transparent 49.5%, rgba(184,148,90,0.4) 49.5%, rgba(184,148,90,0.4) 50.5%, transparent 50.5%),
+                    linear-gradient(90deg, transparent 49.5%, rgba(184,148,90,0.4) 49.5%, rgba(184,148,90,0.4) 50.5%, transparent 50.5%)
+                  `,
+                }}
+              />
+              {/* Simulated light source */}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: "radial-gradient(ellipse at 40% 35%, rgba(255,220,160,0.06) 0%, transparent 60%)",
+                }}
+              />
+
               {/* Overlay card */}
-              <div className="absolute bottom-8 left-8 right-8 bg-white/95 glass p-6">
-                <p className="text-xs tracking-label text-wood uppercase font-medium mb-1">
-                  Naša filozofia
-                </p>
+              <div className="absolute bottom-8 left-8 right-8 bg-white/95 p-6" style={{ backdropFilter: "blur(20px)" }}>
+                <p className="text-xs tracking-label text-wood uppercase font-medium mb-1">Naša filozofia</p>
                 <p className="text-charcoal font-display text-lg font-light leading-snug">
                   &ldquo;Dizajn pre vonkajší priestor, ktorý vydrží generácie.&rdquo;
                 </p>
               </div>
             </div>
 
-            {/* Decorative accent */}
+            {/* Decorative accents */}
             <div className="absolute -bottom-6 -right-6 w-48 h-48 border border-wood/20 -z-10" />
             <div className="absolute -top-6 -left-6 w-32 h-32 bg-cream -z-10" />
           </motion.div>
@@ -123,15 +141,12 @@ export default function AboutSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.9, delay: 0.6 }}
         >
-          {stats.map((stat, i) => (
+          {stats.map((stat) => (
             <div key={stat.value} className="text-center lg:text-left">
               <div className="font-display text-[3.5rem] font-light text-charcoal leading-none mb-2">
                 {stat.value}
               </div>
               <div className="text-xs text-muted uppercase tracking-wider">{stat.label}</div>
-              {i < stats.length - 1 && (
-                <div className="hidden lg:block absolute right-0 top-4 bottom-4 w-px bg-charcoal/8" />
-              )}
             </div>
           ))}
         </motion.div>

@@ -2,7 +2,6 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
 
 const pergolas = [
   {
@@ -11,9 +10,12 @@ const pergolas = [
     subtitle: "Pergola",
     description:
       "Hliníkové lamelové pergoly s automaticky otočnými lamelami. Dokonalá kontrola svetla, vzduchu a ochrany pred počasím.",
-    image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=85",
+    gradient: `
+      radial-gradient(ellipse at 40% 30%, rgba(200,160,80,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 75%, rgba(140,100,40,0.12) 0%, transparent 45%),
+      linear-gradient(155deg, #3d2e18 0%, #2a1e0c 35%, #4a3820 60%, #1e1408 100%)
+    `,
     features: ["Otočné lamely 0–135°", "Integrované LED", "Motorizované ovládanie", "IP44 certifikácia"],
-    accent: "#b8945a",
   },
   {
     id: "02",
@@ -21,9 +23,12 @@ const pergolas = [
     subtitle: "Pergola",
     description:
       "Klasická elegancia dreva v modernom prevedení. Každá pergola je vyrobená z certifikovaného dreva s povrchovou úpravou odolnou voči poveternostným vplyvom.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=85",
+    gradient: `
+      radial-gradient(ellipse at 30% 40%, rgba(160,110,50,0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 65% 65%, rgba(100,65,20,0.14) 0%, transparent 45%),
+      linear-gradient(155deg, #2a1808 0%, #3d2510 40%, #1e1408 65%, #4a2d10 100%)
+    `,
     features: ["Teakové drevo", "Ručná výroba", "UV ochrana", "10-ročná záruka"],
-    accent: "#6b5a3e",
   },
   {
     id: "03",
@@ -31,9 +36,12 @@ const pergolas = [
     subtitle: "Pergola",
     description:
       "Moderná architektúra z lakovaného hliníka. Minimalistický dizajn s maximálnou odolnosťou a takmer nulovou údržbou.",
-    image: "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=85",
+    gradient: `
+      radial-gradient(ellipse at 50% 30%, rgba(150,160,170,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 30% 70%, rgba(100,110,120,0.10) 0%, transparent 45%),
+      linear-gradient(155deg, #1e2028 0%, #141820 40%, #1a1e2a 65%, #0e1018 100%)
+    `,
     features: ["RAL farby na výber", "Odolnosť do -30°C", "Integrovaný odvod vody", "Modularita"],
-    accent: "#8a8a8a",
   },
 ];
 
@@ -54,9 +62,7 @@ export default function PergolasSection() {
               className="flex items-center gap-4 mb-6"
             >
               <div className="w-12 h-px bg-wood" />
-              <span className="text-wood text-xs tracking-label uppercase font-medium">
-                Kolekcia
-              </span>
+              <span className="text-wood text-xs tracking-label uppercase font-medium">Kolekcia</span>
             </motion.div>
             <div className="overflow-hidden">
               <motion.h2
@@ -91,39 +97,40 @@ export default function PergolasSection() {
               transition={{ duration: 0.8, delay: 0.1 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -6 }}
             >
-              {/* Image */}
+              {/* Gradient image */}
               <div className="relative aspect-[3/4] overflow-hidden">
-                <Image
-                  src={pergola.image}
-                  alt={pergola.name}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                <div
+                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                  style={{ background: pergola.gradient }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+                {/* Subtle grid overlay */}
+                <div
+                  className="absolute inset-0 opacity-[0.06]"
+                  style={{
+                    backgroundImage: `
+                      linear-gradient(rgba(184,148,90,0.6) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(184,148,90,0.6) 1px, transparent 1px)
+                    `,
+                    backgroundSize: "40px 40px",
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
                 {/* Number */}
                 <div className="absolute top-6 left-6">
                   <span className="font-mono text-white/40 text-sm">{pergola.id}</span>
                 </div>
 
-                {/* Bottom content on image */}
+                {/* Bottom name */}
                 <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <p className="text-white/60 text-xs tracking-wider uppercase mb-1">
-                    {pergola.subtitle}
-                  </p>
-                  <h3 className="font-display text-3xl font-light text-white">
-                    {pergola.name}
-                  </h3>
+                  <p className="text-white/60 text-xs tracking-wider uppercase mb-1">{pergola.subtitle}</p>
+                  <h3 className="font-display text-3xl font-light text-white">{pergola.name}</h3>
                 </div>
               </div>
 
               {/* Content */}
               <div className="p-6">
-                <p className="text-muted font-light text-sm leading-relaxed mb-6">
-                  {pergola.description}
-                </p>
-
-                {/* Features */}
+                <p className="text-muted font-light text-sm leading-relaxed mb-6">{pergola.description}</p>
                 <ul className="space-y-2 mb-6">
                   {pergola.features.map((f) => (
                     <li key={f} className="flex items-center gap-3 text-xs text-charcoal/70">
@@ -132,7 +139,6 @@ export default function PergolasSection() {
                     </li>
                   ))}
                 </ul>
-
                 <button className="group/btn flex items-center gap-2 text-charcoal text-xs font-medium tracking-widest uppercase hover:text-wood transition-colors duration-300">
                   Viac informácií
                   <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" viewBox="0 0 16 16" fill="none">
@@ -141,11 +147,8 @@ export default function PergolasSection() {
                 </button>
               </div>
 
-              {/* Bottom accent line */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-left"
-                style={{ background: pergola.accent }}
-              />
+              {/* Animated bottom accent */}
+              <div className="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-out origin-left bg-wood" />
             </motion.div>
           ))}
         </div>

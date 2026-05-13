@@ -2,26 +2,42 @@
 
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import Image from "next/image";
 
 const glassSystems = [
   {
     id: "01",
     name: "Posuvné sklenené steny",
-    description: "Plne posuvné sklenené panely eliminujú hranicu medzi interiérom a exteriérom. Systém bez viditeľných stĺpikov.",
-    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&q=85",
+    description:
+      "Plne posuvné sklenené panely eliminujú hranicu medzi interiérom a exteriérom. Systém bez viditeľných stĺpikov.",
+    gradient: `
+      radial-gradient(ellipse at 40% 35%, rgba(100,140,180,0.15) 0%, transparent 55%),
+      radial-gradient(ellipse at 65% 65%, rgba(60,90,130,0.12) 0%, transparent 45%),
+      linear-gradient(145deg, #0e1828 0%, #101c32 40%, #0a1420 65%, #060e1a 100%)
+    `,
+    large: true,
   },
   {
     id: "02",
     name: "Fixné sklenené zábradlia",
-    description: "Bezpečnostné kalené sklo pre terasy a balkóny. Transparentná ochrana s maximálnym výhľadom.",
-    image: "https://images.unsplash.com/photo-1600047509782-20d39509f26d?w=600&q=85",
+    description:
+      "Bezpečnostné kalené sklo pre terasy a balkóny. Transparentná ochrana s maximálnym výhľadom.",
+    gradient: `
+      radial-gradient(ellipse at 50% 40%, rgba(180,160,120,0.12) 0%, transparent 50%),
+      linear-gradient(145deg, #1e1c18 0%, #2a2620 40%, #161410 65%, #0e0c08 100%)
+    `,
+    large: false,
   },
   {
     id: "03",
     name: "Zimné záhrady",
-    description: "Celoročné obývanie vonkajšieho priestoru. Tepelnoizolačné sklo s integrovanou sieťou tienenia.",
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=85",
+    description:
+      "Celoročné obývanie vonkajšieho priestoru. Tepelnoizolačné sklo s integrovanou sieťou tienenia.",
+    gradient: `
+      radial-gradient(ellipse at 35% 30%, rgba(140,120,80,0.14) 0%, transparent 50%),
+      radial-gradient(ellipse at 65% 70%, rgba(100,85,50,0.10) 0%, transparent 45%),
+      linear-gradient(145deg, #1e1a10 0%, #2a2418 40%, #181408 65%, #0e0c06 100%)
+    `,
+    large: false,
   },
 ];
 
@@ -41,9 +57,7 @@ export default function GlassSection() {
             transition={{ duration: 0.7 }}
           >
             <div className="w-12 h-px bg-wood" />
-            <span className="text-wood text-xs tracking-label uppercase font-medium">
-              Sklenené systémy
-            </span>
+            <span className="text-wood text-xs tracking-label uppercase font-medium">Sklenené systémy</span>
             <div className="w-12 h-px bg-wood" />
           </motion.div>
 
@@ -75,29 +89,42 @@ export default function GlassSection() {
           {glassSystems.map((system, i) => (
             <motion.div
               key={system.id}
-              className={`group relative overflow-hidden bg-charcoal cursor-pointer ${
-                i === 0 ? "lg:col-span-2" : ""
-              }`}
+              className={`group relative overflow-hidden bg-charcoal cursor-pointer ${system.large ? "lg:col-span-2" : ""}`}
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2 + i * 0.15, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ scale: 1.01 }}
             >
-              <div className={`relative overflow-hidden ${i === 0 ? "aspect-[16/9]" : "aspect-[4/5]"}`}>
-                <Image
-                  src={system.image}
-                  alt={system.name}
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105 opacity-80"
+              <div className={`relative overflow-hidden ${system.large ? "aspect-[16/9]" : "aspect-[4/5]"}`}>
+                {/* Gradient background */}
+                <div
+                  className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
+                  style={{ background: system.gradient }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                {/* Architectural pattern */}
+                <div
+                  className="absolute inset-0 opacity-[0.08]"
+                  style={{
+                    backgroundImage: `
+                      linear-gradient(rgba(184,148,90,0.5) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(184,148,90,0.5) 1px, transparent 1px)
+                    `,
+                    backgroundSize: "50px 50px",
+                  }}
+                />
+                {/* Light source simulation */}
+                <div
+                  className="absolute inset-0"
+                  style={{
+                    background: "radial-gradient(ellipse at 40% 30%, rgba(255,240,200,0.05) 0%, transparent 55%)",
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
 
                 {/* Content overlay */}
                 <div className="absolute bottom-0 left-0 right-0 p-8">
                   <span className="font-mono text-white/30 text-xs">{system.id}</span>
-                  <h3 className="font-display text-2xl font-light text-white mt-2 mb-3">
-                    {system.name}
-                  </h3>
+                  <h3 className="font-display text-2xl font-light text-white mt-2 mb-3">{system.name}</h3>
                   <p className="text-white/60 text-sm font-light leading-relaxed max-w-sm opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-4 group-hover:translate-y-0">
                     {system.description}
                   </p>
@@ -113,7 +140,7 @@ export default function GlassSection() {
           ))}
         </div>
 
-        {/* Full-width accent banner */}
+        {/* CTA banner */}
         <motion.div
           className="mt-16 bg-cream p-10 lg:p-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8"
           initial={{ opacity: 0, y: 20 }}

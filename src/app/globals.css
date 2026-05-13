@@ -1,68 +1,53 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
-  --wood: #b8945a;
-  --wood-light: #d4b483;
-  --cream: #f7f4f0;
-  --charcoal: #1a1a1a;
+/* ──────────────────────────────────────────────────────────
+   Tailwind v4 theme tokens — ALL custom values must live here
+   ────────────────────────────────────────────────────────── */
+@theme {
+  /* Brand colours */
+  --color-wood:       #b8945a;
+  --color-wood-light: #d4b483;
+  --color-wood-dark:  #6b5a3e;
+  --color-cream:      #f7f4f0;
+  --color-warm-white: #fafaf8;
+  --color-charcoal:   #1a1a1a;
+  --color-deep-black: #0a0a0a;
+  --color-muted:      #6b6b6b;
+  --color-stone:      #8a8478;
+
+  /* Custom display font-sizes */
+  --text-display-2xl: clamp(3.5rem, 8vw, 7rem);
+  --text-display-2xl--line-height: 1.05;
+  --text-display-xl:  clamp(2.5rem, 5vw, 5rem);
+  --text-display-xl--line-height:  1.1;
+  --text-display-lg:  clamp(2rem, 4vw, 3.5rem);
+  --text-display-lg--line-height:  1.15;
+  --text-display-md:  clamp(1.5rem, 3vw, 2.5rem);
+  --text-display-md--line-height:  1.2;
+
+  /* Custom font families (bound to next/font CSS variables) */
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans:    var(--font-inter), system-ui, sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* ──────────────────────────────────────────────────────────
+   Plain unlayered CSS — wins over all Tailwind cascade layers
+   ────────────────────────────────────────────────────────── */
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-inter), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
-}
+/* Display size hard fallbacks (belt-and-suspenders) */
+.text-display-2xl { font-size: clamp(3.5rem, 8vw, 7rem);   line-height: 1.05; }
+.text-display-xl  { font-size: clamp(2.5rem, 5vw, 5rem);   line-height: 1.1;  }
+.text-display-lg  { font-size: clamp(2rem, 4vw, 3.5rem);   line-height: 1.15; }
+.text-display-md  { font-size: clamp(1.5rem, 3vw, 2.5rem); line-height: 1.2;  }
 
-/* Scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0a0a0a;
-}
-::-webkit-scrollbar-thumb {
-  background: #b8945a;
-  border-radius: 3px;
-}
+/* Tracking label */
+.tracking-label { letter-spacing: 0.2em; }
 
-/* Selection */
-::selection {
-  background: #b8945a;
-  color: #ffffff;
-}
+/* Display font family */
+.font-display { font-family: var(--font-cormorant), Georgia, serif; }
 
-/* Typography utilities */
-.font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
-}
-
-/* Smooth image loading */
-img {
-  transition: opacity 0.4s ease;
-}
-
-/* Hide scrollbar but keep functionality */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Custom underline animation */
-.hover-line {
-  position: relative;
-}
+/* Animated underline */
+.hover-line { position: relative; }
 .hover-line::after {
   content: "";
   position: absolute;
@@ -80,15 +65,6 @@ img {
   transform-origin: left;
 }
 
-/* Clip path reveal utility */
-.clip-reveal {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.clip-reveal.revealed {
-  clip-path: inset(0 0% 0 0);
-}
-
 /* Gradient text */
 .text-gradient {
   background: linear-gradient(135deg, #b8945a 0%, #d4b483 50%, #b8945a 100%);
@@ -97,19 +73,10 @@ img {
   background-clip: text;
 }
 
-/* Noise texture overlay for premium feel */
-.noise::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-}
-
-/* Grid background */
+/* Dot grid */
 .bg-grid {
-  background-image: linear-gradient(rgba(184, 148, 90, 0.05) 1px, transparent 1px),
+  background-image:
+    linear-gradient(rgba(184, 148, 90, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(184, 148, 90, 0.05) 1px, transparent 1px);
   background-size: 60px 60px;
 }
@@ -119,3 +86,29 @@ img {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
+
+/* Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ──────────────────────────────────────────────────────────
+   Global base styles
+   ────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background: #ffffff;
+  color: #0a0a0a;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img { transition: opacity 0.4s ease; }
+
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: #b8945a; border-radius: 3px; }
+
+::selection { background: #b8945a; color: #ffffff; }
